@@ -20,7 +20,7 @@
     <h2>Modo</h2>
     <label class="radio">
       <input type="radio" name="mode" value="silencioso">
-      <span><b>Silencioso</b><small>Nada se abre. La pagina cree que si.</small></span>
+      <span><b>Silencioso</b><small>Nada se abre. La página cree que sí.</small></span>
     </label>
     <label class="radio">
       <input type="radio" name="mode" value="apoyo">
@@ -40,17 +40,17 @@
     </label>
     <label class="check">
       <input type="checkbox" id="revertRedirect">
-      Rescatar la pestana si el anuncio se la lleva
+      Rescatar la pestaña si el anuncio se la lleva
     </label>
     <label class="check">
       <input type="checkbox" id="focoSoloConVideo">
-      Devolver el foco solo si el episodio esta sonando
+      Devolver el foco solo si el episodio está sonando
     </label>
     <label class="check">
       <input type="checkbox" id="diagnostico">
-      Anotar en el historial cada vez que toco una pestana
+      Anotar en el historial cada vez que toco una pestaña
     </label>
-    <p class="estado">Ahora en esta pestana: <strong id="estadoVideo">comprobando...</strong></p>
+    <p class="estado">Ahora en esta pestaña: <strong id="estadoVideo">comprobando...</strong></p>
     <button id="pause" class="ghost">Pausar 5 minutos</button>
   </section>
 
@@ -70,10 +70,10 @@
     </label>
     <label class="check" id="wrapAuto">
       <input type="checkbox" id="nextAutoplay">
-      Avanzar solo con cuenta atras
+      Avanzar solo con cuenta atrás
     </label>
     <label class="check" id="wrapCuenta">
-      Segundos de cuenta atras
+      Segundos de cuenta atrás
       <input type="number" id="nextCountdown" min="3" max="60" step="1">
     </label>
     <label class="check">
@@ -82,7 +82,7 @@
     </label>
     <label class="check">
       <input type="checkbox" id="nextDebug">
-      Diagnostico: anotar en el historial que ve
+      Diagnóstico: anotar en el historial qué ve
     </label>
   </section>
 
@@ -90,14 +90,14 @@
     <h2>Sitios vigilados</h2>
     <div class="addrow">
       <input type="text" id="newSite" placeholder="ejemplo.com">
-      <button id="addSite">Anadir</button>
+      <button id="addSite">Añadir</button>
     </div>
-    <button id="addCurrent" class="ghost">Anadir el sitio de esta pestana</button>
+    <button id="addCurrent" class="ghost">Añadir el sitio de esta pestaña</button>
     <ul id="sites"></ul>
   </section>
 
   <section>
-    <h2>Ultimas bloqueadas <button id="clear" class="link">limpiar</button></h2>
+    <h2>Últimas bloqueadas <button id="clear" class="link">limpiar</button></h2>
     <ul id="log" class="log"></ul>
   </section>
 

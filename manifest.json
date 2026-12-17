@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Sin Popunder",
   "version": "1.6.0",
-  "description": "Neutraliza los popunder y pestanas emergentes de los sitios de streaming, sin bloquear la publicidad, y avisa cuando termina el episodio para pasar al siguiente.",
+  "description": "Neutraliza los popunder y pestañas emergentes de los sitios de streaming, sin bloquear la publicidad, y avisa cuando termina el episodio para pasar al siguiente.",
   "permissions": [
     "storage",
     "tabs",

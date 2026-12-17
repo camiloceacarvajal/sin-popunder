@@ -63,7 +63,7 @@ function pintar(log, count) {
   const ul = $('sites');
   ul.innerHTML = '';
   if (!cfg.sites.length) {
-    ul.innerHTML = '<li class="empty">Ningun sitio en la lista.</li>';
+    ul.innerHTML = '<li class="empty">Ningún sitio en la lista.</li>';
   }
   cfg.sites.forEach((s, i) => {
     const li = document.createElement('li');
@@ -84,7 +84,7 @@ function pintar(log, count) {
   const lg = $('log');
   lg.innerHTML = '';
   if (!log.length) {
-    lg.innerHTML = '<li class="empty">Todavia nada.</li>';
+    lg.innerHTML = '<li class="empty">Todavía nada.</li>';
   }
   log.slice(0, 40).forEach((e) => {
     const li = document.createElement('li');

@@ -129,7 +129,7 @@
     enLista = coincide(location.hostname, sitios) || coincide(arriba, sitios);
     nota('marco', enLista
       ? 'marco activo (arriba: ' + arriba + ')'
-      : 'marco IGNORADO (aqui: ' + location.hostname + ', arriba: ' + arriba + ')', true);
+      : 'marco IGNORADO (aquí: ' + location.hostname + ', arriba: ' + arriba + ')', true);
   }
 
   if (hayChrome) {
@@ -376,7 +376,7 @@
   function saltar(url) {
     const veniaEnPC = enPantallaCompleta();
     cerrar();
-    nota('salto', 'saltando a ' + url + (veniaEnPC ? ' (venias en pantalla completa)' : ''));
+    nota('salto', 'saltando a ' + url + (veniaEnPC ? ' (venías en pantalla completa)' : ''));
     if (!hayChrome) { location.href = url; return; }   // banco de pruebas
     // La navegacion la hace el fondo: desde un iframe de otro dominio no se
     // puede tocar top.location, y un window.open aqui lo mataria blocker.js.
@@ -546,7 +546,7 @@
     yaElegido = true;
 
     const orden = Object.keys(cuentas).sort((a, b) => cuentas[b] - cuentas[a]);
-    if (!orden.length) { nota('sin-preferencia', 'aun no se cual reproductor prefieres'); return; }
+    if (!orden.length) { nota('sin-preferencia', 'aún no sé cuál reproductor prefieres'); return; }
 
     for (const n of orden) {
       const el = m.get(n);
@@ -556,7 +556,7 @@
       nota('servidor-auto', 'elegido solo: ' + n);
       return;
     }
-    nota('servidor-ninguno', 'ninguno de tus reproductores esta en este episodio');
+    nota('servidor-ninguno', 'ninguno de tus reproductores está en este episodio');
   }
 
   if (hayChrome && window.top === window.self) {
@@ -625,7 +625,7 @@
       try { pintar(calcularSiguiente()); } catch (e) { fallo('error al calcular: ' + e); }
       return;
     }
-    if (!vivo()) { fallo('extension recargada; recarga la pagina'); return; }
+    if (!vivo()) { fallo('extensión recargada; recarga la página'); return; }
     try {
       chrome.runtime.sendMessage({ type: 'siguiente-pregunta' }, (r) => {
         if (chrome.runtime.lastError) return fallo(chrome.runtime.lastError.message);

@@ -187,7 +187,7 @@ async function irAlSiguiente(tabId, url, veniaEnPC) {
   if (!vigilado(destino.hostname, cfg.sites)) return rechazo('destino fuera de la lista');
 
   let tab;
-  try { tab = await chrome.tabs.get(tabId); } catch (e) { return rechazo('no encuentro la pestana'); }
+  try { tab = await chrome.tabs.get(tabId); } catch (e) { return rechazo('no encuentro la pestaña'); }
   // Y ademas tiene que ser el MISMO dominio en el que ya estabas.
   if (normalizar(hostDe(tab.url)) !== normalizar(destino.hostname)) return rechazo('otro dominio');
 
@@ -199,7 +199,7 @@ async function irAlSiguiente(tabId, url, veniaEnPC) {
     await chrome.tabs.update(tabId, { url: destino.href });
   } catch (e) {
     pendientePC.delete(tabId);
-    rechazo('la pestana no navego');
+    rechazo('la pestaña no navegó');
   }
 }
 
@@ -290,7 +290,7 @@ chrome.tabs.onCreated.addListener(async (tab) => {
   const tocaDevolver = cfg.focoSoloConVideo === false || sonando;
 
   diag(cfg, 'emergente de ' + openerHost +
-       ' | abrio ' + (roboElFoco ? 'DELANTE' : 'al fondo') +
+       ' | abrió ' + (roboElFoco ? 'DELANTE' : 'al fondo') +
        ' | video ' + (sonando ? 'sonando' : 'parado') +
        ' | ' + (roboElFoco && tocaDevolver ? 'devuelvo el foco' : 'NO toco el foco'), destino);
 
@@ -302,8 +302,8 @@ chrome.tabs.onCreated.addListener(async (tab) => {
     const destinoFoco = aDondeVolver(ventanaTuya, tab.id, openerId);
     nuestroCambio = true;
     try { await chrome.tabs.update(destinoFoco, { active: true }); } catch (e) {}
-    diag(cfg, 'foco devuelto a la pestana ' + destinoFoco +
-         (destinoFoco === openerId ? ' (el anime; no tenia historial tuyo)' : ' (donde estabas tu)'));
+    diag(cfg, 'foco devuelto a la pestaña ' + destinoFoco +
+         (destinoFoco === openerId ? ' (el anime; no tenía historial tuyo)' : ' (donde estabas tú)'));
     setTimeout(() => { nuestroCambio = false; }, 400);
   }
 
@@ -320,7 +320,7 @@ chrome.tabs.onCreated.addListener(async (tab) => {
     if (esInterna(urlFinal)) return;
     try { await chrome.tabs.remove(tab.id); } catch (e) {}
     registrar({
-      how: cfg.mode === 'apoyo' ? 'pestana cargada ' + (espera / 1000) + 's y cerrada' : 'pestana cerrada',
+      how: cfg.mode === 'apoyo' ? 'pestaña cargada ' + (espera / 1000) + 's y cerrada' : 'pestaña cerrada',
       url: urlFinal,
       site: openerHost,
       layer: 'B'
@@ -365,7 +365,7 @@ chrome.webNavigation.onCommitted.addListener(async (det) => {
   ultimoRescate.set(det.tabId, Date.now());
 
   try { await chrome.tabs.update(det.tabId, { url: anterior }); } catch (e) { return; }
-  registrar({ how: 'secuestro de pestana revertido', url: det.url, site: hostDe(anterior), layer: 'B' });
+  registrar({ how: 'secuestro de pestaña revertido', url: det.url, site: hostDe(anterior), layer: 'B' });
 });
 
 // Memoria de a que pestana te cambias TU. Es lo que nos permite devolverte a
